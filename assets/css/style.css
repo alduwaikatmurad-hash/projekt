@@ -1,0 +1,261 @@
+/* =========================
+   TOKAJ PROJECT - STYLE.CSS
+   moderný, „vybombený“ dizajn
+   ========================= */
+
+/* GOOGLE FONT (voliteľné, ale pekné) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --bs-primary: #c89b3c;
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --accent: #b45309;
+  --text: #1e293b;
+  --glass: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   ZÁKLAD
+   ========================= */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f7fb;
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* =========================
+   NAVBAR
+   ========================= */
+.navbar {
+  backdrop-filter: blur(10px);
+  background: rgba(15, 23, 42, 0.85) !important;
+  transition: 0.3s ease;
+}
+
+.navbar .nav-link {
+  position: relative;
+  transition: 0.3s;
+}
+
+.navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background: var(--bs-primary);
+  transition: 0.3s;
+}
+
+.navbar .nav-link:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   HERO
+   ========================= */
+section[style*="background"] {
+  position: relative;
+  overflow: hidden;
+}
+
+section[style*="background"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
+}
+
+section[style*="background"] > div {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1.2s ease;
+}
+
+/* =========================
+   KARTY
+   ========================= */
+.card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.card img {
+  transition: 0.5s;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+
+/* =========================
+   BUTTONY
+   ========================= */
+.btn-warning {
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  border: none;
+  color: #111;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-warning:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* =========================
+   CAROUSEL
+   ========================= */
+.carousel img {
+  height: 500px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* =========================
+   ACCORDION
+   ========================= */
+.accordion-button {
+  font-weight: 600;
+}
+
+.accordion-button:not(.collapsed) {
+  background: var(--bs-primary);
+  color: white;
+}
+
+/* =========================
+   FORMULÁR
+   ========================= */
+form {
+  animation: fadeUp 0.8s ease;
+}
+
+.form-control:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.25rem rgba(200, 155, 60, 0.25);
+}
+
+input:valid, textarea:valid {
+  border-left: 4px solid #16a34a;
+}
+
+input:invalid, textarea:invalid {
+  border-left: 4px solid #dc2626;
+}
+
+.invalid-hint {
+  font-size: 0.85rem;
+  display: none;
+}
+
+input:invalid ~ .invalid-hint {
+  display: block;
+}
+
+/* =========================
+   KONTAKT BOX
+   ========================= */
+.bg-light {
+  background: linear-gradient(145deg, #ffffff, #f1f5f9) !important;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.bg-light:hover {
+  transform: translateY(-5px);
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+footer {
+  background: var(--dark) !important;
+}
+
+/* =========================
+   ANIMÁCIE
+   ========================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE UPRAVY
+   ========================= */
+@media (max-width: 768px) {
+  .carousel img {
+    height: 300px;
+  }
+}
+body.dark-mode {
+  background: #0b1220;
+  color: #e2e8f0;
+}
+
+/* navbar */
+body.dark-mode .navbar {
+  background: rgba(2, 6, 23, 0.95) !important;
+}
+
+/* karty */
+body.dark-mode .card {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+/* sekcie */
+body.dark-mode .bg-light {
+  background: #111827 !important;
+  color: #e5e7eb;
+}
+
+/* footer */
+body.dark-mode footer {
+  background: #020617 !important;
+}
+
+/* texty */
+body.dark-mode p,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: #e5e7eb;
+}
+
+/* inputy */
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode textarea {
+  background: #0f172a;
+  color: white;
+  border: 1px solid #334155;
+}
+
+body.dark-mode .form-control:focus {
+  background: #0f172a;
+  color: white;
+}
